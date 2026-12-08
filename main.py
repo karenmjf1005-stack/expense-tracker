@@ -1,1 +1,2 @@
-print("Expense tracker is connected and ready!")
+print("Welcome to Expense Tracker!")
+print("Our project has started successfully.")
