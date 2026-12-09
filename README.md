@@ -55,14 +55,25 @@ python main.py
 The application loads the dataset, runs transaction categorization, performs financial analysis, and generates three charts.
 
 ## 6. Running the Tests
-
 Run the automated tests using:
 
 ```bash
-python -m unittest discover -s . -p "test_*.py" -v
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-The tests check data loading, error handling, financial calculations, transaction categorization, and visualization functions.
+Run the Categorizer checks separately:
+
+```bash
+python -m tests.test_categorizer
+```
+
+Run the Visualizer checks separately:
+
+```bash
+python -m tests.test_visualizer
+```
+
+These tests check data loading, error handling, financial calculations, transaction categorization, and visualization functions.
 
 ## 7. Sample Dataset
 
@@ -84,4 +95,4 @@ It also displays financial summaries, category spending, monthly expenses, and a
 
 ## 9. Team Collaboration
 
-The project was developed collaboratively using GitHub. Each team member contributed to different project components, testing, and integration.
+The project was developed collaboratively by Farah, Karen, and Haneen using GitHub. Each team member worked on different project components, including data loading, transaction categorization, financial analysis, and data visualization. GitHub branches and pull requests were used to review, merge, and integrate the team's work.
