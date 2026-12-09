@@ -31,6 +31,7 @@ def plot_expenses_by_category(data):
 
     plt.title("Expenses by Category")
     plt.tight_layout()
+    plt.savefig("expenses_by_category.png", bbox_inches="tight")
     plt.show()
 def plot_income_vs_expenses(data):
     totals = data.groupby("Income/Expense")["Amount"].sum()
@@ -41,6 +42,7 @@ def plot_income_vs_expenses(data):
     plt.title("Income vs Expenses")
     plt.xlabel("Transaction Type")
     plt.ylabel("Amount (INR)")
+    plt.savefig("income_vs_expenses.png", bbox_inches="tight")
     plt.show()
 def plot_monthly_expenses(data):
     expenses = data[data["Income/Expense"] == "Expense"].copy()
@@ -56,4 +58,5 @@ def plot_monthly_expenses(data):
     plt.ylabel("Total Expenses (INR)")
     plt.xticks(rotation=45)
     plt.tight_layout()
+    plt.savefig("monthly_expenses.png", bbox_inches="tight")
     plt.show()
