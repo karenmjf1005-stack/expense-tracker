@@ -1,6 +1,12 @@
-def financial_summary(data):
-    total_income = data[data["Income/Expense"] == "Income"]["Amount"].sum()
 
+def financial_summary(data):
+    """Calculate total income, expenses, and remaining balance."""
+
+    if data.empty:
+        print("No transaction data available.")
+        return 0, 0, 0
+
+    total_income = data[data["Income/Expense"] == "Income"]["Amount"].sum()
     total_expenses = data[data["Income/Expense"] == "Expense"]["Amount"].sum()
 
     balance = total_income - total_expenses
@@ -12,10 +18,18 @@ def financial_summary(data):
     print("Remaining Balance:", round(balance, 2))
 
     return total_income, total_expenses, balance
+
+
 def category_analysis(data):
+    """Calculate spending totals for each category."""
+
     expenses = data[data["Income/Expense"] == "Expense"]
 
     category_totals = expenses.groupby("Category")["Amount"].sum()
+
+    if category_totals.empty:
+        print("No expense categories available.")
+        return category_totals, None, 0
 
     highest_category = category_totals.idxmax()
     highest_amount = category_totals.max()
@@ -28,11 +42,18 @@ def category_analysis(data):
     print("Amount Spent:", highest_amount)
 
     return category_totals, highest_category, highest_amount
+
+
 def monthly_analysis(data):
+    """Calculate total expenses for each month."""
+
     expenses = data[data["Income/Expense"] == "Expense"].copy()
 
-    expenses["Month"] = expenses["Date"].dt.to_period("M")
+    if expenses.empty:
+        print("No monthly expenses available.")
+        return expenses.groupby("Date")["Amount"].sum()
 
+    expenses["Month"] = expenses["Date"].dt.to_period("M")
     monthly_totals = expenses.groupby("Month")["Amount"].sum()
 
     print("\nMonthly Spending")
@@ -40,11 +61,18 @@ def monthly_analysis(data):
     print(monthly_totals)
 
     return monthly_totals
+
+
 def spending_forecast(data):
+    """Estimate next month's expenses using average monthly spending."""
+
     expenses = data[data["Income/Expense"] == "Expense"].copy()
 
-    expenses["Month"] = expenses["Date"].dt.to_period("M")
+    if expenses.empty:
+        print("No expenses available for forecasting.")
+        return 0.0
 
+    expenses["Month"] = expenses["Date"].dt.to_period("M")
     monthly_totals = expenses.groupby("Month")["Amount"].sum()
 
     average_spending = monthly_totals.mean()
