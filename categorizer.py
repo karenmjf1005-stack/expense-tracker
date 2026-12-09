@@ -6,6 +6,84 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 from sklearn.pipeline import make_pipeline
 
+def keyword_category(description):
+    """
+    Categorize a transaction using predefined keywords.
+    Returns None when no reliable keyword match is found.
+    """
+    if not isinstance(description, str) or not description.strip():
+        return None
+
+    note = description.lower().strip()
+
+    keyword_rules = {
+        "Apparel": [
+            "hoodie", "earphone", "shoe", "cap", "belt", "mask"
+        ],
+        "Beauty": [
+            "showergel"
+        ],
+        "Education": [
+            "fee", "tuition", "education"
+        ],
+        "Food": [
+            "brownie", "dinner", "snack", "pizza", "lunch",
+            "tea", "creamstone", "ramen", "tamen", "egg",
+            "drink", "kfc", "cake", "shawarma", "soup",
+            "parotta", "brunch", "banana", "meal", "poori",
+            "pepsi", "chocolate", "coffee", "biscuit", "dairy milk",
+            "horlicks", "milk", "corn", "puffs", "bun",
+            "momos", "breakfast", "ice cream", "vadapaav",
+            "zomato", "water", "pongal", "bingo", "ketchup"
+        ],
+        "Gift": [
+            "birthday"
+        ],
+        "Household": [
+            "mirror", "bean bag", "rent", "household"
+        ],
+        "Petty cash": [
+            "cashback"
+        ],
+        "Salary": [
+            "salary"
+        ],
+        "Self-development": [
+            "book", "books"
+        ],
+        "Social Life": [
+            "badminton", "games", "spiderman"
+        ],
+        "Transportation": [
+            "metro", "auto", "travel", "train", "bus",
+            "rapido", "cab", "taxi", "station", "toll",
+            "refund for bus ticket"
+        ]
+    }
+
+    matches = []
+
+    for category, keywords in keyword_rules.items():
+        if any(keyword in note for keyword in keywords):
+            matches.append(category)
+
+    if len(matches) == 1:
+        return matches[0]
+
+    return None
+
+def predict_category_with_keywords(description, model, vectorizer):
+    """
+    Predict a transaction category using keyword rules first.
+    If no reliable keyword match exists, use the ML model.
+    """
+    keyword_result = keyword_category(description)
+
+    if keyword_result is not None:
+        return keyword_result
+
+    return predict_category(description, model, vectorizer)
+
 def categorize_transactions(data):
     data = data.dropna(subset=["Note", "Category"])
 

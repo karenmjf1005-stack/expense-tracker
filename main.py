@@ -1,6 +1,6 @@
 
 from data_loader import load_data
-from categorizer import categorize_transactions, predict_category
+from categorizer import categorize_transactions, predict_category_with_keywords
 from analyzer import (
     financial_summary,
     category_analysis,
@@ -27,7 +27,10 @@ def main():
     print("\nRunning Transaction Categorizer...")
     model, lr_model, vectorizer, accuracy, lr_accuracy = categorize_transactions(data)
 
-    prediction = predict_category("Dinner", model, vectorizer)
+    prediction = predict_category_with_keywords(
+        "Dinner", model, vectorizer
+    )
+    print("Combined Prediction:", prediction)
     print("\nExample Prediction for Dinner:", prediction)
 
     print("\nRunning Financial Analyzer...")
