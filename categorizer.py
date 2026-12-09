@@ -85,6 +85,7 @@ def predict_category_with_keywords(description, model, vectorizer):
     return predict_category(description, model, vectorizer)
 
 def categorize_transactions(data):
+    """Train and evaluate transaction categorization models."""
     data = data.dropna(subset=["Note", "Category"])
 
     category_counts = data["Category"].value_counts()
@@ -144,6 +145,7 @@ def categorize_transactions(data):
     return model, lr_model, vectorizer, accuracy, lr_accuracy
 
 def predict_category(description, model, vectorizer):
+    """Predict a transaction category using the trained ML model."""
     description_tfidf = vectorizer.transform([description])
 
     prediction = model.predict(description_tfidf)

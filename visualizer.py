@@ -1,6 +1,10 @@
+
 import matplotlib.pyplot as plt
 
+
 def plot_expenses_by_category(data):
+    """Create and save a pie chart of expenses by category."""
+
     expenses = data[data["Income/Expense"] == "Expense"]
 
     category_expenses = expenses.groupby("Category")["Amount"].sum()
@@ -33,7 +37,11 @@ def plot_expenses_by_category(data):
     plt.tight_layout()
     plt.savefig("expenses_by_category.png", bbox_inches="tight")
     plt.show()
+
+
 def plot_income_vs_expenses(data):
+    """Create and save a bar chart comparing income and expenses."""
+
     totals = data.groupby("Income/Expense")["Amount"].sum()
 
     plt.figure(figsize=(8, 5))
@@ -44,7 +52,11 @@ def plot_income_vs_expenses(data):
     plt.ylabel("Amount (INR)")
     plt.savefig("income_vs_expenses.png", bbox_inches="tight")
     plt.show()
+
+
 def plot_monthly_expenses(data):
+    """Create and save a line chart of monthly expenses."""
+
     expenses = data[data["Income/Expense"] == "Expense"].copy()
     expenses["Month"] = expenses["Date"].dt.to_period("M")
 
